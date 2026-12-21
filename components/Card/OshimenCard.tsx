@@ -33,7 +33,11 @@ export function OshimenCard({ oshimen }: { oshimen: Oshimen }) {
         description={<Caption1>{oshimen.shortDescription}</Caption1>}
       />
       <TwitterContainer data-theme="dark">
-        <Tweet id={oshimen.tweetId} fallback={<TweetSkeleton />} />
+        <Tweet
+          id={oshimen.tweetId}
+          apiUrl={`/api/tweet/${oshimen.tweetId}`}
+          fallback={<TweetSkeleton />}
+        />
       </TwitterContainer>
       <CardFooter>
         <Body1>{oshimen.description}</Body1>
