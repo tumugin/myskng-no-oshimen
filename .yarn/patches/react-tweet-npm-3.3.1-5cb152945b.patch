@@ -1,14 +1,15 @@
 diff --git a/dist/api/fetch-tweet.js b/dist/api/fetch-tweet.js
-index 0fa5f6527849ae6afc28f68cb018a2b6b0675b1d..ec2fe601a3a11b922a2f1ab1f31b50bcb8526188 100644
+index 0fa5f6527849ae6afc28f68cb018a2b6b0675b1d..c2d0a68eb12e6c56f2de4249e8efc1d5d963eb99 100644
 --- a/dist/api/fetch-tweet.js
 +++ b/dist/api/fetch-tweet.js
-@@ -1,4 +1,5 @@
+@@ -1,4 +1,6 @@
  const SYNDICATION_URL = 'https://cdn.syndication.twimg.com';
 +const EMBED_ORIGIN = 'https://platform.twitter.com';
++const DEFAULT_USER_AGENT = 'Mozilla/5.0 (compatible; react-tweet)';
  export class TwitterApiError extends Error {
      constructor({ message, status, data }){
          super(message);
-@@ -11,6 +12,29 @@ const TWEET_ID = /^[0-9]+$/;
+@@ -11,6 +13,29 @@ const TWEET_ID = /^[0-9]+$/;
  function getToken(id) {
      return (Number(id) / 1e15 * Math.PI).toString(6 ** 2).replace(/(0+|\.)/g, '');
  }
@@ -38,7 +39,7 @@ index 0fa5f6527849ae6afc28f68cb018a2b6b0675b1d..ec2fe601a3a11b922a2f1ab1f31b50bc
  /**
   * Fetches a tweet from the Twitter syndication API.
   */ export async function fetchTweet(id, fetchOptions) {
-@@ -38,7 +62,15 @@ function getToken(id) {
+@@ -38,7 +63,16 @@ function getToken(id) {
          'tfw_tweet_edit_frontend:on'
      ].join(';'));
      url.searchParams.set('token', getToken(id));
@@ -48,6 +49,7 @@ index 0fa5f6527849ae6afc28f68cb018a2b6b0675b1d..ec2fe601a3a11b922a2f1ab1f31b50bc
 +    }
 +    const headers = new Headers(fetchOptions == null ? void 0 : fetchOptions.headers);
 +    if (!headers.has('origin')) headers.set('origin', EMBED_ORIGIN);
++    if (!headers.has('user-agent')) headers.set('user-agent', DEFAULT_USER_AGENT);
 +    const res = await fetch(url.toString(), {
 +        ...fetchOptions,
 +        headers
@@ -55,7 +57,7 @@ index 0fa5f6527849ae6afc28f68cb018a2b6b0675b1d..ec2fe601a3a11b922a2f1ab1f31b50bc
      const isJson = (_res_headers_get = res.headers.get('content-type')) == null ? void 0 : _res_headers_get.includes('application/json');
      const data = isJson ? await res.json() : undefined;
      if (res.ok) {
-@@ -62,7 +94,7 @@ function getToken(id) {
+@@ -62,7 +96,7 @@ function getToken(id) {
          };
      }
      throw new TwitterApiError({

@@ -9622,7 +9622,7 @@ __metadata:
 
 "react-tweet@patch:react-tweet@npm%3A3.3.1#~/.yarn/patches/react-tweet-npm-3.3.1-5cb152945b.patch":
   version: 3.3.1
-  resolution: "react-tweet@patch:react-tweet@npm%3A3.3.1#~/.yarn/patches/react-tweet-npm-3.3.1-5cb152945b.patch::version=3.3.1&hash=3f9f76"
+  resolution: "react-tweet@patch:react-tweet@npm%3A3.3.1#~/.yarn/patches/react-tweet-npm-3.3.1-5cb152945b.patch::version=3.3.1&hash=073842"
   dependencies:
     "@swc/helpers": "npm:^0.5.3"
     clsx: "npm:^2.0.0"
@@ -9630,7 +9630,7 @@ __metadata:
   peerDependencies:
     react: ^18.0.0 || ^19.0.0
     react-dom: ^18.0.0 || ^19.0.0
-  checksum: 10c0/b2551b71e85d5601089bc9feb57af8f8d4a1e0a80abf38c97ce9d1fa5d14d494a19d06937370f38ee32bc519f373b9518d8b6738c81940b944bd1ed003bcd4ea
+  checksum: 10c0/9c0992079f30f608384a3d0d5505554c9656d845a8e0f14b2a3c621ca5f6a60fb0bd689e15ae46c0ba206a4d2236e1b7a589efa6e47e53fe45e7cf92eb9e5611
   languageName: node
   linkType: hard
 

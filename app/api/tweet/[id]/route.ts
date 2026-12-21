@@ -7,7 +7,11 @@ export async function GET(
 ) {
   try {
     const { id } = await props.params
-    const tweet = await getTweet(id)
+    const tweet = await getTweet(id, {
+      headers: {
+        'User-Agent': 'Mozilla/5.0 (compatible; react-tweet)',
+      },
+    })
     return NextResponse.json(
       { data: tweet ?? null },
       { status: tweet ? 200 : 404 },
