@@ -1,6 +1,6 @@
 import { describe, test, expect } from 'vitest'
+import { fetchTweet } from 'react-tweet/api'
 import { oshimens } from '@/oshimen/oshimens'
-import { fetchTweet } from '@/lib/fetchTweet'
 
 describe.each(oshimens)('Test oshimen', (oshimen) => {
   test(`[${oshimen.name}] X post id is alive`, async () => {

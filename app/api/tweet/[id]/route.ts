@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server'
-import { getTweet, TwitterApiError } from '@/lib/fetchTweet'
+import { getTweet } from 'react-tweet/api'
 
 export async function GET(
   _req: Request,
@@ -8,28 +8,15 @@ export async function GET(
   try {
     const { id } = await props.params
     const tweet = await getTweet(id)
-
-    if (!tweet) {
-      return NextResponse.json({ data: null }, { status: 404 })
-    }
-
     return NextResponse.json(
-      { data: tweet },
-      {
-        status: 200,
-        headers: {
-          'Cache-Control':
-            'public, max-age=3600, s-maxage=3600, stale-while-revalidate=86400',
-        },
-      },
+      { data: tweet ?? null },
+      { status: tweet ? 200 : 404 },
     )
   } catch (error: unknown) {
     console.error(error)
-    const message = error instanceof Error ? error.message : 'Bad request.'
-    const status =
-      error instanceof TwitterApiError && error.status >= 400
-        ? error.status
-        : 400
-    return NextResponse.json({ error: message }, { status })
+    return NextResponse.json(
+      { error: error instanceof Error ? error.message : 'Bad request.' },
+      { status: 400 },
+    )
   }
 }

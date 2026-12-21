@@ -8977,7 +8977,7 @@ __metadata:
     react: "npm:^19.3.1"
     react-confetti: "npm:^6.4.0"
     react-dom: "npm:^19.3.1"
-    react-tweet: "npm:^3.3.1"
+    react-tweet: "patch:react-tweet@npm%3A3.3.1#~/.yarn/patches/react-tweet-npm-3.3.1-5cb152945b.patch"
     react-use: "npm:^17.6.1"
     sharp: "npm:^0.35.5"
     the-new-css-reset: "npm:^1.11.3"
@@ -9628,7 +9628,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"react-tweet@npm:^3.3.1":
+"react-tweet@npm:3.3.1":
   version: 3.3.1
   resolution: "react-tweet@npm:3.3.1"
   dependencies:
@@ -9639,6 +9639,20 @@ __metadata:
     react: ^18.0.0 || ^19.0.0
     react-dom: ^18.0.0 || ^19.0.0
   checksum: 10c0/7ceadfe3fc0abd9405eb0dcea9db98ad292737a8598f1a24cce7dc0c9819e58b8933501706d4b4234fedd985e2f23bfccfc1ea00bd37bd03e17b6dee6528bcb6
+  languageName: node
+  linkType: hard
+
+"react-tweet@patch:react-tweet@npm%3A3.3.1#~/.yarn/patches/react-tweet-npm-3.3.1-5cb152945b.patch":
+  version: 3.3.1
+  resolution: "react-tweet@patch:react-tweet@npm%3A3.3.1#~/.yarn/patches/react-tweet-npm-3.3.1-5cb152945b.patch::version=3.3.1&hash=3f9f76"
+  dependencies:
+    "@swc/helpers": "npm:^0.5.3"
+    clsx: "npm:^2.0.0"
+    swr: "npm:^2.2.4"
+  peerDependencies:
+    react: ^18.0.0 || ^19.0.0
+    react-dom: ^18.0.0 || ^19.0.0
+  checksum: 10c0/b2551b71e85d5601089bc9feb57af8f8d4a1e0a80abf38c97ce9d1fa5d14d494a19d06937370f38ee32bc519f373b9518d8b6738c81940b944bd1ed003bcd4ea
   languageName: node
   linkType: hard
 
